@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.school.score.dao.SubjectMapper">
+
+    <resultMap id="BaseResultMap" type="com.school.score.entity.Subject">
+        <id column="subject_id" property="subjectId"/>
+        <result column="subject_name" property="subjectName"/>
+        <result column="subject_code" property="subjectCode"/>
+        <result column="credit" property="credit"/>
+        <result column="semester" property="semester"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        subject_id, subject_name, subject_code, credit, semester, create_time, update_time
+    </sql>
+
+    <select id="findBySubjectId" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM subject
+        WHERE subject_id = #{subjectId}
+    </select>
+
+    <select id="findAll" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM subject
+        ORDER BY subject_code
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="subjectId">
+        INSERT INTO subject (subject_name, subject_code, credit, semester)
+        VALUES (#{subjectName}, #{subjectCode}, #{credit}, #{semester})
+    </insert>
+
+    <update id="update">
+        UPDATE subject
+        <set>
+            <if test="subjectName != null">subject_name = #{subjectName},</if>
+            <if test="subjectCode != null">subject_code = #{subjectCode},</if>
+            <if test="credit != null">credit = #{credit},</if>
+            <if test="semester != null">semester = #{semester},</if>
+        </set>
+        WHERE subject_id = #{subjectId}
+    </update>
+
+    <delete id="deleteBySubjectId">
+        DELETE FROM subject WHERE subject_id = #{subjectId}
+    </delete>
+
+</mapper>

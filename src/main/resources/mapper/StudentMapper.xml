@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.school.score.dao.StudentMapper">
+
+    <resultMap id="BaseResultMap" type="com.school.score.entity.Student">
+        <id column="student_id" property="studentId"/>
+        <result column="user_id" property="userId"/>
+        <result column="student_no" property="studentNo"/>
+        <result column="student_name" property="studentName"/>
+        <result column="class_name" property="className"/>
+        <result column="gender" property="gender"/>
+        <result column="enrollment_year" property="enrollmentYear"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        student_id, user_id, student_no, student_name, class_name, gender, enrollment_year, create_time, update_time
+    </sql>
+
+    <select id="findByStudentId" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM student
+        WHERE student_id = #{studentId}
+    </select>
+
+    <select id="findByUserId" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM student
+        WHERE user_id = #{userId}
+    </select>
+
+    <select id="findByStudentNo" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM student
+        WHERE student_no = #{studentNo}
+    </select>
+
+    <select id="findAll" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM student
+        ORDER BY student_no
+    </select>
+
+    <select id="findByClassName" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM student
+        WHERE class_name = #{className}
+        ORDER BY student_no
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="studentId">
+        INSERT INTO student (user_id, student_no, student_name, class_name, gender, enrollment_year)
+        VALUES (#{userId}, #{studentNo}, #{studentName}, #{className}, #{gender}, #{enrollmentYear})
+    </insert>
+
+    <update id="update">
+        UPDATE student
+        <set>
+            <if test="studentNo != null">student_no = #{studentNo},</if>
+            <if test="studentName != null">student_name = #{studentName},</if>
+            <if test="className != null">class_name = #{className},</if>
+            <if test="gender != null">gender = #{gender},</if>
+            <if test="enrollmentYear != null">enrollment_year = #{enrollmentYear},</if>
+        </set>
+        WHERE student_id = #{studentId}
+    </update>
+
+    <delete id="deleteByStudentId">
+        DELETE FROM student WHERE student_id = #{studentId}
+    </delete>
+
+</mapper>
