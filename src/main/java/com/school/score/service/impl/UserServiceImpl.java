@@ -7,6 +7,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 /**
  * 用户服务实现类
  */
@@ -73,6 +75,14 @@ public class UserServiceImpl implements UserService {
             user.setPassword(null); // 不修改密码时设为null，避免覆盖
         }
         return userMapper.update(user) > 0;
+    }
+
+    @Override
+    public List<User> getAllUsers() {
+        List<User> users = userMapper.findAll();
+        // 清除密码信息
+        users.forEach(u -> u.setPassword(null));
+        return users;
     }
 
     @Override

@@ -1,0 +1,297 @@
+<mxfile host="app.diagrams.net" modified="2026-05-27T00:00:00.000Z" agent="实验4.3-详细设计" version="22.1.0" type="device">
+  <diagram id="class-diagram" name="成绩管理模块类图">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- ============= 标题 ============= -->
+        <mxCell 
+          id="title" 
+          value="成绩管理模块 - 类图（UML Class Diagram）" 
+          style="text;html=1;fontSize=18;fontStyle=1;align=center;" 
+          vertex="1" 
+          parent="1">
+          <mxGeometry x="320" y="10" width="400" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- ============= ScoreController (表现层) ============= -->
+        <mxCell 
+          id="cls-controller" 
+          value="" 
+          style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=26;fillColor=#dae8fc;strokeColor=#6c8ebf;horizontalStack=0;resizeParent=1;resizeParentMax=0;collapseBorder=0;" 
+          vertex="1" 
+          parent="1">
+          <mxGeometry x="80" y="60" width="260" height="280" as="geometry" />
+        </mxCell>
+
+        <mxCell 
+          id="controller-title" 
+          value="ScoreController (表现层)" 
+          style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontStyle=1;fontSize=12;" 
+          vertex="1" 
+          parent="cls-controller">
+          <mxGeometry y="26" width="260" height="26" as="geometry" />
+        </mxCell>
+
+        <mxCell 
+          id="controller-attrs" 
+          value="- scoreService: ScoreService&#xa;- studentMapper: StudentMapper&#xa;" 
+          style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;" 
+          vertex="1" 
+          parent="cls-controller">
+          <mxGeometry y="52" width="260" height="46" as="geometry" />
+        </mxCell>
+
+        <mxCell 
+          id="controller-methods" 
+          value="+ addScore(score, session): Result&lt;Void&gt;&#xa;+ updateScore(score, session): Result&lt;Void&gt;&#xa;+ deleteScore(scoreId, session): Result&lt;Void&gt;&#xa;+ getMyScores(session): Result&lt;List&gt;&#xa;+ queryScores(className, subjectId): Result&lt;List&gt;&#xa;+ getAllScores(session): Result&lt;List&gt;&#xa;+ getStatistics(className, subjectId): Result&lt;Map&gt;" 
+          style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=10;" 
+          vertex="1" 
+          parent="cls-controller">
+          <mxGeometry y="98" width="260" height="182" as="geometry" />
+        </mxCell>
+
+        <!-- ============= ScoreService (业务逻辑层接口) ============= -->
+        <mxCell 
+          id="cls-service-interface" 
+          value="" 
+          style="swimlane;fontStyle=3;childLayout=stackLayout;horizontal=1;startSize=26;fillColor=#fff2cc;strokeColor=#d6b656;horizontalStack=0;resizeParent=1;resizeParentMax=0;collapseBorder=0;dashed=1;" 
+          vertex="1" 
+          parent="1">
+          <mxGeometry x="420" y="60" width="270" height="250" as="geometry" />
+        </mxCell>
+
+        <mxCell 
+          id="service-title" 
+          value="«interface»&#xa;ScoreService (业务逻辑层)" 
+          style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontStyle=2;fontSize=12;" 
+          vertex="1" 
+          parent="cls-service-interface">
+          <mxGeometry y="26" width="270" height="40" as="geometry" />
+        </mxCell>
+
+        <mxCell 
+          id="service-methods" 
+          value="+ addScore(score: Score): boolean&#xa;+ updateScore(score: Score): boolean&#xa;+ deleteScore(scoreId: Integer): boolean&#xa;+ getScoreById(scoreId: Integer): Score&#xa;+ getScoresByStudentId(studentId): List&lt;Score&gt;&#xa;+ getScoresBySubjectId(subjectId): List&lt;Score&gt;&#xa;+ getScoresByClassAndSubject(class, subject): List&lt;Score&gt;&#xa;+ getAllScores(): List&lt;Score&gt;&#xa;+ getStatistics(className, subjectId): Map" 
+          style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=10;" 
+          vertex="1" 
+          parent="cls-service-interface">
+          <mxGeometry y="66" width="270" height="184" as="geometry" />
+        </mxCell>
+
+        <!-- ============= ScoreServiceImpl (业务逻辑层实现) ============= -->
+        <mxCell 
+          id="cls-service-impl" 
+          value="" 
+          style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=26;fillColor=#d5e8d4;strokeColor=#82b366;horizontalStack=0;resizeParent=1;resizeParentMax=0;collapseBorder=0;" 
+          vertex="1" 
+          parent="1">
+          <mxGeometry x="760" y="60" width="290" height="220" as="geometry" />
+        </mxCell>
+
+        <mxCell 
+          id="impl-title" 
+          value="ScoreServiceImpl implements ScoreService" 
+          style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontStyle=1;fontSize=11;" 
+          vertex="1" 
+          parent="cls-service-impl">
+          <mxGeometry y="26" width="290" height="26" as="geometry" />
+        </mxCell>
+
+        <mxCell 
+          id="impl-attrs" 
+          value="- scoreMapper: ScoreMapper&#xa;- studentMapper: StudentMapper&#xa;- subjectMapper: SubjectMapper" 
+          style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=10;" 
+          vertex="1" 
+          parent="cls-service-impl">
+          <mxGeometry y="52" width="290" height="46" as="geometry" />
+        </mxCell>
+
+        <mxCell 
+          id="impl-methods" 
+          value="+ addScore(score): boolean {验证逻辑}&#xa;+ updateScore(score): boolean&#xa;+ deleteScore(scoreId): boolean&#xa;+ getStatistics(...): Map {统计计算}" 
+          style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=10;" 
+          vertex="1" 
+          parent="cls-service-impl">
+          <mxGeometry y="98" width="290" height="122" as="geometry" />
+        </mxCell>
+
+        <!-- ============= ScoreMapper (数据访问层) ============= -->
+        <mxCell 
+          id="cls-mapper" 
+          value="" 
+          style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=26;fillColor=#f8cecc;strokeColor=#b85450;horizontalStack=0;resizeParent=1;resizeParentMax=0;collapseBorder=0;" 
+          vertex="1" 
+          parent="1">
+          <mxGeometry x="420" y="360" width="300" height="230" as="geometry" />
+        </mxCell>
+
+        <mxCell 
+          id="mapper-title" 
+          value="ScoreMapper (数据访问层 - MyBatis)" 
+          style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontStyle=1;fontSize=12;" 
+          vertex="1" 
+          parent="cls-mapper">
+          <mxGeometry y="26" width="300" height="26" as="geometry" />
+        </mxCell>
+
+        <mxCell 
+          id="mapper-methods" 
+          value="+ insert(score: Score): int&#xa;+ update(score: Score): int&#xa;+ deleteByScoreId(scoreId: int): int&#xa;+ findByScoreId(scoreId: int): Score&#xa;+ findByStudentId(studentId: int): List&lt;Score&gt;&#xa;+ findBySubjectId(subjectId: int): List&lt;Score&gt;&#xa;+ findByClassAndSubject(class, subject): List&lt;Score&gt;&#xa;+ findAll(): List&lt;Score&gt;&#xa;+ getStatistics(params): Map" 
+          style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=10;" 
+          vertex="1" 
+          parent="cls-mapper">
+          <mxGeometry y="52" width="300" height="178" as="geometry" />
+        </mxCell>
+
+        <!-- ============= Score 实体类 ============= -->
+        <mxCell 
+          id="cls-entity" 
+          value="" 
+          style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=26;fillColor=#e1d5e7;strokeColor=#9673a6;horizontalStack=0;resizeParent=1;resizeParentMax=0;collapseBorder=0;" 
+          vertex="1" 
+          parent="1">
+          <mxGeometry x="80" y="380" width="240" height="210" as="geometry" />
+        </mxCell>
+
+        <mxCell 
+          id="entity-title" 
+          value="Score (实体类)" 
+          style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontStyle=1;fontSize=12;" 
+          vertex="1" 
+          parent="cls-entity">
+          <mxGeometry y="26" width="240" height="26" as="geometry" />
+        </mxCell>
+
+        <mxCell 
+          id="entity-attrs" 
+          value="- scoreId: Integer&#xa;- studentId: Integer&#xa;- subjectId: Integer&#xa;- score: Double&#xa;- teacherId: Integer&#xa;- createTime: Date&#xa;- remark: String" 
+          style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=10;" 
+          vertex="1" 
+          parent="cls-entity">
+          <mxGeometry y="52" width="240" height="126" as="geometry" />
+        </mxCell>
+
+        <mxCell 
+          id="entity-methods" 
+          value="+ getter/setter方法..." 
+          style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=10;" 
+          vertex="1" 
+          parent="cls-entity">
+          <mxGeometry y="178" width="240" height="32" as="geometry" />
+        </mxCell>
+
+        <!-- ============= Result 通用响应类 ============= -->
+        <mxCell 
+          id="cls-result" 
+          value="" 
+          style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=26;fillColor=#ffe6cc;strokeColor=#d79b00;horizontalStack=0;resizeParent=1;resizeParentMax=0;collapseBorder=0;" 
+          vertex="1" 
+          parent="1">
+          <mxGeometry x="800" y="340" width="250" height="170" as="geometry" />
+        </mxCell>
+
+        <mxCell 
+          id="result-title" 
+          value="Result&lt;T&gt; (通用响应)" 
+          style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontStyle=1;fontSize=12;" 
+          vertex="1" 
+          parent="cls-result">
+          <mxGeometry y="26" width="250" height="26" as="geometry" />
+        </mxCell>
+
+        <mxCell 
+          id="result-attrs" 
+          value="- code: int&#xa;- message: String&#xa;- data: T" 
+          style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=10;" 
+          vertex="1" 
+          parent="cls-result">
+          <mxGeometry y="52" width="250" height="46" as="geometry" />
+        </mxCell>
+
+        <mxCell 
+          id="result-methods" 
+          value="+ success(data): Result&lt;T&gt;&#xa;+ error(message): Result&lt;T&gt;&#xa;+ error(code, message): Result&lt;T&gt;" 
+          style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=10;" 
+          vertex="1" 
+          parent="cls-result">
+          <mxGeometry y="98" width="250" height="72" as="geometry" />
+        </mxCell>
+
+        <!-- ============= 类关系连接线 ============= -->
+
+        <!-- Controller -> Service (依赖/调用) -->
+        <mxCell 
+          id="rel-cs" 
+          value="&lt;&lt;use&gt;&gt;&#xa;调用" 
+          style="endArrow=open;endFill=0;dashed=1;html=1;strokeWidth=1.5;fontSize=9;" 
+          edge="1" 
+          parent="1" 
+          source="cls-controller" 
+          target="cls-service-interface">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ServiceImpl -> Service (实现) -->
+        <mxCell 
+          id="rel-is" 
+          value="implements" 
+          style="endArrow=block;endFill=0;dashed=1;html=1;strokeWidth=1.5;fontSize=9;" 
+          edge="1" 
+          parent="1" 
+          source="cls-service-impl" 
+          target="cls-service-interface">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ServiceImpl -> Mapper (依赖/调用) -->
+        <mxCell 
+          id="rel-sm" 
+          value="&lt;&lt;use&gt;&gt;&#xa;调用" 
+          style="endArrow=open;endFill=0;dashed=1;html=1;strokeWidth=1.5;fontSize=9;" 
+          edge="1" 
+          parent="1" 
+          source="cls-service-impl" 
+          target="cls-mapper">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Controller -> Entity (使用) -->
+        <mxCell 
+          id="rel-ce" 
+          value="&lt;&lt;use&gt;&gt;" 
+          style="endArrow=open;endFill=0;dashed=1;html=1;strokeWidth=1.5;fontSize=9;" 
+          edge="1" 
+          parent="1" 
+          source="cls-controller" 
+          target="cls-entity">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Controller -> Result (返回) -->
+        <mxCell 
+          id="rel-cr" 
+          value="returns" 
+          style="endArrow=open;endFill=0;dashed=1;html=1;strokeWidth=1.5;fontSize=9;" 
+          edge="1" 
+          parent="1" 
+          source="cls-controller" 
+          target="cls-result">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 图例 -->
+        <mxCell 
+          id="legend" 
+          value="【类图图例】&#xa;● 蓝色框 = 表现层(Controller)  ● 黄色虚线框 = 接口(Interface)&#xa;● 绿色框 = 实现类(ServiceImpl)  ● 红色框 = 数据访问层(Mapper)&#xa;● 紫色框 = 实体类(Entity)  ● 橙色框 = 通用类(Result)&#xa;→ 实线箭头=实现(implements)  → 虚线箭头=依赖(use/call)" 
+          style="text;html=1;align=left;verticalAlign=top;fillColor=#ffffff;strokeColor=#999999;fontSize=10;" 
+          vertex="1" 
+          parent="1">
+          <mxGeometry x="50" y="620" width="700" height="55" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

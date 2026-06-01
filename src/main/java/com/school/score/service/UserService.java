@@ -2,6 +2,8 @@ package com.school.score.service;
 
 import com.school.score.entity.User;
 
+import java.util.List;
+
 /**
  * 用户服务接口
  */
@@ -36,6 +38,12 @@ public interface UserService {
      * @return 是否成功
      */
     boolean updateUser(User user);
+
+    /**
+     * 查询所有用户
+     * @return 用户列表
+     */
+    List<User> getAllUsers();
 
     /**
      * 删除用户

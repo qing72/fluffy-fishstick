@@ -51,4 +51,10 @@
         DELETE FROM `user` WHERE user_id = #{userId}
     </delete>
 
+    <select id="findAll" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM `user`
+        ORDER BY user_id
+    </select>
+
 </mapper>

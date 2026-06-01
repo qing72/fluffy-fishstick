@@ -1,0 +1,154 @@
+<mxfile host="app.diagrams.net" agent="实验3.3-属性分离优化">
+  <diagram id="use-case-diagram" name="学生成绩管理系统用例图">
+    <mxGraphModel dx="1454" dy="852" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="system-boundary" parent="1" style="swimlane;startSize=30;fillColor=#f5f5f5;fontStyle=1;fontSize=14;" value="学生成绩管理系统" vertex="1">
+          <mxGeometry height="720" width="720" x="280" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-login" parent="system-boundary" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="用户登录" vertex="1">
+          <mxGeometry height="50" width="120" x="260" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-input" parent="system-boundary" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="录入成绩" vertex="1">
+          <mxGeometry height="50" width="120" x="40" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-query" parent="system-boundary" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="查询成绩" vertex="1">
+          <mxGeometry height="50" width="120" x="200" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-modify" parent="system-boundary" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="修改成绩" vertex="1">
+          <mxGeometry height="50" width="120" x="40" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-stat" parent="system-boundary" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="统计成绩" vertex="1">
+          <mxGeometry height="50" width="120" x="240" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-export" parent="system-boundary" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="导出报表" vertex="1">
+          <mxGeometry height="50" width="120" x="120" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-validate" parent="system-boundary" style="ellipse;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;dashed=1;" value="验证成绩数据" vertex="1">
+          <mxGeometry height="50" width="130" x="40" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-query-subject" parent="system-boundary" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;dashed=1;" value="按科目查询" vertex="1">
+          <mxGeometry height="50" width="120" x="380" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-query-time" parent="system-boundary" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;dashed=1;" value="按时间段查询" vertex="1">
+          <mxGeometry height="50" width="130" x="520" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-query-class" parent="system-boundary" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;dashed=1;" value="按班级查询" vertex="1">
+          <mxGeometry height="50" width="120" x="450" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-my-total" parent="system-boundary" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="查询个人总成绩" vertex="1">
+          <mxGeometry height="50" width="140" x="130" y="550" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-rank" parent="system-boundary" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;dashed=1;" value="查询班级排名" vertex="1">
+          <mxGeometry height="50" width="130" x="340" y="455" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-user-mgmt" parent="system-boundary" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" value="管理用户" vertex="1">
+          <mxGeometry height="50" width="120" x="525" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-base-mgmt" parent="system-boundary" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" value="管理学生与科目" vertex="1">
+          <mxGeometry height="50" width="140" x="515" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-param" parent="system-boundary" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" value="设置系统参数" vertex="1">
+          <mxGeometry height="50" width="130" x="520" y="374" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-backup" parent="system-boundary" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" value="备份数据" vertex="1">
+          <mxGeometry height="50" width="120" x="520" y="450" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-restore" parent="system-boundary" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" value="恢复数据" vertex="1">
+          <mxGeometry height="50" width="120" x="525" y="510" as="geometry" />
+        </mxCell>
+        <mxCell id="inc-export-query" edge="1" parent="system-boundary" source="uc-export" style="endArrow=open;dashed=1;html=1;dashPattern=8 4;endSize=12;startArrow=none;fontSize=11;" target="uc-query" value="&lt;&lt;include&gt;&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc-stat-query" edge="1" parent="system-boundary" source="uc-stat" style="endArrow=open;dashed=1;html=1;dashPattern=8 4;endSize=12;fontSize=11;" target="uc-query" value="&lt;&lt;include&gt;&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc-input-validate" edge="1" parent="system-boundary" source="uc-input" style="endArrow=open;dashed=1;html=1;dashPattern=8 4;endSize=12;fontSize=11;" target="uc-validate" value="&lt;&lt;include&gt;&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc-modify-validate" edge="1" parent="system-boundary" source="uc-modify" style="endArrow=open;dashed=1;html=1;dashPattern=8 4;endSize=12;fontSize=11;" target="uc-validate" value="&lt;&lt;include&gt;&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ext-subject-query" edge="1" parent="system-boundary" source="uc-query-subject" style="endArrow=open;dashed=1;html=1;dashPattern=8 4;endSize=12;fontSize=11;" target="uc-query" value="&lt;&lt;extend&gt;&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ext-time-query" edge="1" parent="system-boundary" source="uc-query-time" style="endArrow=open;dashed=1;html=1;dashPattern=8 4;endSize=12;fontSize=11;" target="uc-query" value="&lt;&lt;extend&gt;&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ext-class-query" edge="1" parent="system-boundary" source="uc-query-class" style="endArrow=open;dashed=1;html=1;dashPattern=8 4;endSize=12;fontSize=11;" target="uc-query" value="&lt;&lt;extend&gt;&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="actor-teacher" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="教师" vertex="1">
+          <mxGeometry height="80" width="40" x="80" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="actor-student" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#d5e8d4;strokeColor=#82b366;" value="学生" vertex="1">
+          <mxGeometry height="80" width="40" x="80" y="480" as="geometry" />
+        </mxCell>
+        <mxCell id="actor-admin" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#ffe6cc;strokeColor=#d79b00;" value="系统管理员" vertex="1">
+          <mxGeometry height="80" width="40" x="1040" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="link-t-login" edge="1" parent="1" source="actor-teacher" style="endArrow=none;html=1;" target="uc-login">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-t-input" edge="1" parent="1" source="actor-teacher" style="endArrow=none;html=1;" target="uc-input">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-t-query" edge="1" parent="1" source="actor-teacher" style="endArrow=none;html=1;" target="uc-query">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-t-modify" edge="1" parent="1" source="actor-teacher" style="endArrow=none;html=1;" target="uc-modify">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-t-stat" edge="1" parent="1" source="actor-teacher" style="endArrow=none;html=1;" target="uc-stat">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-t-export" edge="1" parent="1" source="actor-teacher" style="endArrow=none;html=1;" target="uc-export">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-s-login" edge="1" parent="1" source="actor-student" style="endArrow=none;html=1;" target="uc-login">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-s-my" edge="1" parent="1" source="actor-student" style="endArrow=none;html=1;" target="uc-my-score">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-s-total" edge="1" parent="1" source="uc-my-score" style="endArrow=none;html=1;" target="uc-my-total">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-a-login" edge="1" parent="1" source="actor-admin" style="endArrow=none;html=1;" target="uc-login">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-a-user" edge="1" parent="1" source="actor-admin" style="endArrow=none;html=1;" target="uc-user-mgmt">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-a-base" edge="1" parent="1" source="actor-admin" style="endArrow=none;html=1;" target="uc-base-mgmt">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-a-param" edge="1" parent="1" source="actor-admin" style="endArrow=none;html=1;" target="uc-param">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-a-backup" edge="1" parent="1" source="actor-admin" style="endArrow=none;html=1;" target="uc-backup">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-a-restore" edge="1" parent="1" source="actor-admin" style="endArrow=none;html=1;" target="uc-restore">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="legend" parent="1" style="text;html=1;align=left;verticalAlign=top;fillColor=#ffffff;strokeColor=#999999;fontSize=11;" value="【图例说明】&#xa;● 蓝色椭圆 = 教师用例&#xa;● 绿色椭圆 = 学生用例&#xa;● 橙色椭圆 = 管理员用例&#xa;● 虚线椭圆 = 扩展/子用例&#xa;● &lt;&lt;include&gt;&gt; = 包含关系(必须执行)&#xa;● &lt;&lt;extend&gt;&gt; = 扩展关系(可选执行)" vertex="1">
+          <mxGeometry height="120" width="180" x="280" y="780" as="geometry" />
+        </mxCell>
+        <mxCell id="g2IhxD8PU2FeAsSTaKp5-1" edge="1" parent="1" source="actor-student" style="endArrow=none;html=1;" target="uc-my-score" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="120" y="520" as="sourcePoint" />
+            <mxPoint x="660" y="525" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="uc-my-score" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="查询个人成绩" vertex="1">
+          <mxGeometry height="50" width="130" x="410" y="495" as="geometry" />
+        </mxCell>
+        <mxCell id="ext-rank-my" edge="1" parent="1" source="uc-rank" style="endArrow=open;dashed=1;html=1;dashPattern=8 4;endSize=12;fontSize=11;" target="uc-my-score" value="&lt;&lt;extend&gt;&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

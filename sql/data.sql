@@ -9,35 +9,35 @@ USE student_score_management;
 -- 密码统一为: 123456 (BCrypt加密)
 -- ============================================
 INSERT INTO `user` (`username`, `password`, `role`, `real_name`, `status`) VALUES
-('admin',    '$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iKTVKIUi', 'admin',    '系统管理员', 1),
-('teacher1', '$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iKTVKIUi', 'teacher',  '张老师',     1),
-('teacher2', '$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iKTVKIUi', 'teacher',  '李老师',     1),
-('teacher3', '$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iKTVKIUi', 'teacher',  '王老师',     1),
-('student1', '$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iKTVKIUi', 'student',  '赵同学',     1),
-('student2', '$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iKTVKIUi', 'student',  '钱同学',     1),
-('student3', '$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iKTVKIUi', 'student',  '孙同学',     1),
-('student4', '$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iKTVKIUi', 'student',  '李同学',     1),
-('student5', '$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iKTVKIUi', 'student',  '周同学',     1);
+('admin',    '$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iKTVKIUi', 'admin',    '陈建国', 1),
+('teacher1', '$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iKTVKIUi', 'teacher',  '张伟',   1),
+('teacher2', '$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iKTVKIUi', 'teacher',  '李敏',   1),
+('teacher3', '$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iKTVKIUi', 'teacher',  '王芳',   1),
+('student1', '$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iKTVKIUi', 'student',  '赵明辉', 1),
+('student2', '$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iKTVKIUi', 'student',  '钱思涵', 1),
+('student3', '$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iKTVKIUi', 'student',  '孙浩然', 1),
+('student4', '$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iKTVKIUi', 'student',  '李雨桐', 1),
+('student5', '$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iKTVKIUi', 'student',  '周子轩', 1);
 
 -- ============================================
 -- 2. 学生测试数据
 -- ============================================
 INSERT INTO `student` (`user_id`, `student_no`, `student_name`, `class_name`, `gender`, `enrollment_year`) VALUES
-(5, '2023001', '赵同学', '计算机2301班', '男',   2023),
-(6, '2023002', '钱同学', '计算机2301班', '女',   2023),
-(7, '2023003', '孙同学', '计算机2301班', '男',   2023),
-(8, '2023004', '李同学', '计算机2302班', '女',   2023),
-(9, '2023005', '周同学', '计算机2302班', '男',   2023);
+(5, '2023001', '赵明辉', '计算机科学与技术2301班', '男',   2023),
+(6, '2023002', '钱思涵', '计算机科学与技术2301班', '女',   2023),
+(7, '2023003', '孙浩然', '计算机科学与技术2301班', '男',   2023),
+(8, '2023004', '李雨桐', '计算机科学与技术2302班', '女',   2023),
+(9, '2023005', '周子轩', '计算机科学与技术2302班', '男',   2023);
 
 -- ============================================
 -- 3. 科目测试数据
 -- ============================================
 INSERT INTO `subject` (`subject_name`, `subject_code`, `credit`, `semester`) VALUES
-('高等数学',   'MATH001', 4.0, '2023-2024-1'),
-('大学英语',   'ENG001',  3.0, '2023-2024-1'),
-('数据结构',   'CS001',   3.5, '2023-2024-2'),
-('操作系统',   'CS002',   3.0, '2023-2024-2'),
-('软件工程',   'CS003',   3.0, '2023-2024-2');
+('高等数学A',   'MATH001', 4.0, '2023-2024-1'),
+('大学英语(二)',   'ENG001',  3.0, '2023-2024-1'),
+('数据结构与算法',   'CS001',   3.5, '2023-2024-2'),
+('操作系统原理',   'CS002',   3.0, '2023-2024-2'),
+('软件工程导论',   'CS003',   3.0, '2023-2024-2');
 
 -- ============================================
 -- 4. 成绩测试数据

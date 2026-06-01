@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>学生成绩管理系统</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: "Microsoft YaHei", Arial, sans-serif; background: #f0f2f5; min-height: 100vh; }
+
+        /* 登录页 */
+        .login-page { display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+        .login-box { background: #fff; padding: 40px; border-radius: 10px; box-shadow: 0 2px 12px rgba(0,0,0,0.1); width: 400px; }
+        .login-box h2 { text-align: center; margin-bottom: 30px; color: #333; }
+        .login-box .subtitle { text-align: center; color: #999; margin-bottom: 20px; font-size: 14px; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 6px; color: #666; font-size: 14px; }
+        .form-group input { width: 100%; padding: 10px 12px; border: 1px solid #d9d9d9; border-radius: 4px; font-size: 14px; outline: none; transition: border-color 0.3s; }
+        .form-group input:focus { border-color: #1890ff; }
+        .btn { display: inline-block; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; font-size: 14px; transition: all 0.3s; }
+        .btn-primary { background: #1890ff; color: #fff; width: 100%; }
+        .btn-primary:hover { background: #40a9ff; }
+        .btn-danger { background: #ff4d4f; color: #fff; }
+        .btn-danger:hover { background: #ff7875; }
+        .btn-success { background: #52c41a; color: #fff; }
+        .btn-success:hover { background: #73d13d; }
+        .btn-default { background: #fff; color: #333; border: 1px solid #d9d9d9; }
+        .btn-default:hover { color: #1890ff; border-color: #1890ff; }
+        .btn-sm { padding: 5px 12px; font-size: 12px; }
+        .error-msg { color: #ff4d4f; font-size: 12px; margin-top: 5px; }
+
+        /* 主页面 */
+        .app-container { display: none; }
+        .header { background: #001529; padding: 0 20px; display: flex; align-items: center; justify-content: space-between; height: 60px; }
+        .header .logo { color: #fff; font-size: 18px; font-weight: bold; }
+        .header .user-info { color: #fff; font-size: 14px; }
+        .header .user-info span { margin-left: 15px; }
+        .header .user-info a { color: #1890ff; cursor: pointer; margin-left: 15px; }
+
+        .main-content { display: flex; min-height: calc(100vh - 60px); }
+        .sidebar { background: #fff; width: 220px; border-right: 1px solid #e8e8e8; padding: 10px 0; }
+        .sidebar .menu-item { padding: 12px 20px; cursor: pointer; color: #333; transition: all 0.3s; border-left: 3px solid transparent; }
+        .sidebar .menu-item:hover { background: #e6f7ff; color: #1890ff; }
+        .sidebar .menu-item.active { background: #e6f7ff; color: #1890ff; border-left-color: #1890ff; }
+        .sidebar .menu-group { padding: 8px 20px; color: #999; font-size: 12px; text-transform: uppercase; }
+
+        .content-area { flex: 1; padding: 20px; background: #f0f2f5; }
+        .page-title { font-size: 20px; color: #333; margin-bottom: 20px; }
+        .card { background: #fff; border-radius: 4px; padding: 20px; margin-bottom: 20px; box-shadow: 0 1px 4px rgba(0,0,0,0.05); }
+        .card-title { font-size: 16px; color: #333; margin-bottom: 15px; border-bottom: 1px solid #e8e8e8; padding-bottom: 10px; }
+
+        /* 表格 */
+        table { width: 100%; border-collapse: collapse; }
+        th { background: #fafafa; padding: 10px 12px; text-align: left; font-weight: 600; color: #333; border-bottom: 1px solid #e8e8e8; }
+        td { padding: 10px 12px; border-bottom: 1px solid #e8e8e8; color: #666; }
+        tr:hover td { background: #e6f7ff; }
+
+        /* 统计卡片 */
+        .stat-cards { display: flex; gap: 15px; margin-bottom: 20px; }
+        .stat-card { background: #fff; border-radius: 4px; padding: 20px; flex: 1; box-shadow: 0 1px 4px rgba(0,0,0,0.05); text-align: center; }
+        .stat-card .stat-value { font-size: 28px; color: #1890ff; font-weight: bold; }
+        .stat-card .stat-label { font-size: 14px; color: #999; margin-top: 5px; }
+
+        /* 模态框 */
+        .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.4); z-index: 1000; }
+        .modal { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: #fff; border-radius: 8px; padding: 30px; z-index: 1001; min-width: 400px; }
+        .modal h3 { margin-bottom: 20px; }
+        .modal .form-group { margin-bottom: 15px; }
+        .modal .form-group input, .modal .form-group select { width: 100%; padding: 8px 10px; border: 1px solid #d9d9d9; border-radius: 4px; }
+        .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
+
+        /* 搜索栏 */
+        .search-bar { display: flex; gap: 10px; margin-bottom: 15px; align-items: center; }
+        .search-bar input, .search-bar select { padding: 8px 10px; border: 1px solid #d9d9d9; border-radius: 4px; font-size: 14px; }
+
+        /* 成功/错误提示 */
+        .toast { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); padding: 10px 30px; border-radius: 4px; z-index: 2000; font-size: 14px; transition: opacity 0.3s; }
+        .toast-success { background: #f6ffed; color: #52c41a; border: 1px solid #b7eb8f; }
+        .toast-error { background: #fff2f0; color: #ff4d4f; border: 1px solid #ffccc7; }
+        .toast-info { background: #e6f7ff; color: #1890ff; border: 1px solid #91d5ff; }
+
+        /* 表单行布局 */
+        .form-row { display: flex; gap: 15px; margin-bottom: 5px; }
+        .form-row .form-group { margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+
+<!-- 提示消息 -->
+<div id="toast" class="toast" style="display:none;"></div>
+
+<!-- 登录页面 -->
+<div id="loginPage" class="login-page">
+    <div class="login-box">
+        <h2>学生成绩管理系统</h2>
+        <p class="subtitle">Student Score Management System</p>
+        <div class="form-group">
+            <label>用户名</label>
+            <input type="text" id="loginUsername" placeholder="请输入用户名" value="admin">
+        </div>
+        <div class="form-group">
+            <label>密码</label>
+            <input type="password" id="loginPassword" placeholder="请输入密码" value="123456">
+        </div>
+        <div id="loginError" class="error-msg" style="display:none;"></div>
+        <button class="btn btn-primary" onclick="doLogin()">登 录</button>
+        <p class="subtitle" style="margin-top:15px;">测试账号：admin/teacher1/student1 密码：123456</p>
+    </div>
+</div>
+
+<!-- 主应用页面 -->
+<div id="appPage" class="app-container">
+    <div class="header">
+        <div class="logo">学生成绩管理系统</div>
+        <div class="user-info">
+            <span id="headerUsername">-</span>
+            <span id="headerRole">-</span>
+            <a onclick="doLogout()">退出登录</a>
+        </div>
+    </div>
+    <div class="main-content">
+        <div class="sidebar" id="sidebar"></div>
+        <div class="content-area" id="contentArea"></div>
+    </div>
+</div>
+
+<!-- 模态框 -->
+<div id="modalOverlay" class="modal-overlay" onclick="closeModal()"></div>
+<div id="modal" class="modal" style="display:none;"></div>
+
+<script>
+// ===== 全局变量 =====
+let currentUser = null;
+
+// ===== API 请求封装 =====
+async function api(method, url, data) {
+    const opts = { method, headers: { 'Content-Type': 'application/json' }, credentials: 'include' };
+    if (data) opts.body = JSON.stringify(data);
+    const res = await fetch('/api' + url, opts);
+    return await res.json();
+}
+
+// ===== 提示消息 =====
+function showToast(msg, type) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.className = 'toast toast-' + (type || 'info');
+    t.style.display = 'block';
+    setTimeout(() => { t.style.display = 'none'; }, 3000);
+}
+
+// ===== 登录/登出 =====
+async function doLogin() {
+    const username = document.getElementById('loginUsername').value.trim();
+    const password = document.getElementById('loginPassword').value.trim();
+    if (!username || !password) { showToast('请输入用户名和密码', 'error'); return; }
+
+    const res = await api('POST', '/user/login', { username, password });
+    if (res.code === 200) {
+        currentUser = res.data;
+        document.getElementById('loginPage').style.display = 'none';
+        document.getElementById('appPage').style.display = 'block';
+        document.getElementById('headerUsername').textContent = currentUser.realName;
+        document.getElementById('headerRole').textContent = roleLabel(currentUser.role);
+        buildSidebar();
+        loadDefaultPage();
+        showToast('登录成功', 'success');
+    } else {
+        showToast(res.message, 'error');
+    }
+}
+
+async function doLogout() {
+    await api('POST', '/user/logout');
+    currentUser = null;
+    document.getElementById('appPage').style.display = 'none';
+    document.getElementById('loginPage').style.display = 'flex';
+}
+
+function roleLabel(role) {
+    return { admin: '管理员', teacher: '教师', student: '学生' }[role] || role;
+}
+
+// ===== 侧边栏菜单 =====
+function buildSidebar() {
+    const menus = [];
+    if (currentUser.role === 'admin') {
+        menus.push({ group: '用户管理', items: [
+            { label: '用户列表', action: 'loadUsers' }
+        ]});
+        menus.push({ group: '学生管理', items: [
+            { label: '学生列表', action: 'loadStudents' },
+            { label: '添加学生', action: 'showAddStudent' }
+        ]});
+        menus.push({ group: '科目管理', items: [
+            { label: '科目列表', action: 'loadSubjects' },
+            { label: '添加科目', action: 'showAddSubject' }
+        ]});
+        menus.push({ group: '成绩管理', items: [
+            { label: '录入成绩', action: 'loadScoreEntry' },
+            { label: '成绩总览', action: 'loadAllScores' },
+            { label: '成绩统计', action: 'loadStatistics' }
+        ]});
+    } else if (currentUser.role === 'teacher') {
+        menus.push({ group: '成绩管理', items: [
+            { label: '录入成绩', action: 'loadScoreEntry' },
+            { label: '成绩总览', action: 'loadAllScores' },
+            { label: '成绩统计', action: 'loadStatistics' }
+        ]});
+        menus.push({ group: '信息查看', items: [
+            { label: '科目列表', action: 'loadSubjects' },
+            { label: '学生列表', action: 'loadStudents' }
+        ]});
+    } else {
+        menus.push({ group: '成绩查看', items: [
+            { label: '我的成绩', action: 'loadMyScores' },
+            { label: '成绩统计', action: 'loadStatistics' }
+        ]});
+    }
+
+    let html = '';
+    menus.forEach(m => {
+        html += `<div class="menu-group">${m.group}</div>`;
+        m.items.forEach(item => {
+            html += `<div class="menu-item" onclick="${item.action}(); setActiveMenu(this)">${item.label}</div>`;
+        });
+    });
+    document.getElementById('sidebar').innerHTML = html;
+}
+
+function setActiveMenu(el) {
+    document.querySelectorAll('.menu-item').forEach(e => e.classList.remove('active'));
+    el.classList.add('active');
+}
+
+function loadDefaultPage() {
+    if (currentUser.role === 'admin') loadUsers();
+    else if (currentUser.role === 'teacher') loadAllScores();
+    else loadMyScores();
+    document.querySelector('.menu-item')?.classList.add('active');
+}
+
+// ===== 页面内容区域 =====
+function setContent(title, body) {
+    document.getElementById('contentArea').innerHTML = `<div class="page-title">${title}</div>${body}`;
+}
+
+// ===== 用户列表 =====
+async function loadUsers() {
+    const res = await api('GET', '/admin/user/list');
+    if (res.code !== 200) { showToast(res.message, 'error'); return; }
+    const rows = res.data.map(u => `<tr>
+        <td>${u.userId}</td><td>${u.username}</td><td>${roleLabel(u.role)}</td>
+        <td>${u.realName || '-'}</td><td>${u.status === 1 ? '启用' : '禁用'}</td>
+        <td>
+            <button class="btn btn-sm btn-default" onclick="toggleUserStatus(${u.userId}, ${u.status})">${u.status === 1 ? '禁用' : '启用'}</button>
+            <button class="btn btn-sm btn-danger" onclick="deleteUser(${u.userId})">删除</button>
+        </td>
+    </tr>`).join('');
+    setContent('用户管理', `<div class="card"><div class="card-title">用户列表</div>
+        <table><tr><th>ID</th><th>用户名</th><th>角色</th><th>姓名</th><th>状态</th><th>操作</th></tr>${rows}</table></div>
+        <button class="btn btn-success" onclick="showAddUser()">添加用户</button>`);
+}
+
+async function toggleUserStatus(userId, currentStatus) {
+    const newStatus = currentStatus === 1 ? 0 : 1;
+    const res = await api('PUT', '/admin/user', { userId, status: newStatus });
+    showToast(res.code === 200 ? '操作成功' : res.message, res.code === 200 ? 'success' : 'error');
+    loadUsers();
+}
+
+async function deleteUser(userId) {
+    if (!confirm('确认删除该用户？')) return;
+    const res = await api('DELETE', '/admin/user/' + userId);
+    showToast(res.code === 200 ? '删除成功' : res.message, res.code === 200 ? 'success' : 'error');
+    loadUsers();
+}
+
+function showAddUser() {
+    openModal('添加用户', `
+        <div class="form-group"><label>用户名</label><input id="mUsername" placeholder="请输入用户名"></div>
+        <div class="form-group"><label>密码</label><input id="mPassword" type="password" placeholder="请输入密码" value="123456"></div>
+        <div class="form-group"><label>角色</label><select id="mRole"><option value="student">学生</option><option value="teacher">教师</option><option value="admin">管理员</option></select></div>
+        <div class="form-group"><label>真实姓名</label><input id="mRealName" placeholder="请输入姓名"></div>
+        <div class="modal-actions"><button class="btn btn-default" onclick="closeModal()">取消</button><button class="btn btn-primary" onclick="addUser()">添加</button></div>
+    `);
+}
+
+async function addUser() {
+    const res = await api('POST', '/admin/user', {
+        username: document.getElementById('mUsername').value,
+        password: document.getElementById('mPassword').value,
+        role: document.getElementById('mRole').value,
+        realName: document.getElementById('mRealName').value,
+        status: 1
+    });
+    showToast(res.code === 200 ? '添加成功' : res.message, res.code === 200 ? 'success' : 'error');
+    closeModal(); loadUsers();
+}
+
+// ===== 学生列表 =====
+async function loadStudents() {
+    const res = await api('GET', '/admin/student/list');
+    if (res.code !== 200) { showToast(res.message, 'error'); return; }
+    const rows = res.data.map(s => `<tr>
+        <td>${s.studentId}</td><td>${s.studentNo}</td><td>${s.studentName}</td>
+        <td>${s.className || '-'}</td><td>${s.gender || '-'}</td><td>${s.enrollmentYear || '-'}</td>
+        ${currentUser.role === 'admin' ? `<td><button class="btn btn-sm btn-danger" onclick="deleteStudent(${s.studentId})">删除</button></td>` : ''}
+    </tr>`).join('');
+    setContent('学生管理', `<div class="card"><div class="card-title">学生列表</div>
+        <table><tr><th>ID</th><th>学号</th><th>姓名</th><th>班级</th><th>性别</th><th>入学年份</th>${currentUser.role === 'admin' ? '<th>操作</th>' : ''}</tr>${rows}</table></div>`);
+}
+
+async function deleteStudent(studentId) {
+    if (!confirm('确认删除该学生？')) return;
+    const res = await api('DELETE', '/admin/student/' + studentId);
+    showToast(res.code === 200 ? '删除成功' : res.message, res.code === 200 ? 'success' : 'error');
+    loadStudents();
+}
+
+function showAddStudent() {
+    openModal('添加学生', `
+        <div class="form-group"><label>学号</label><input id="mStudentNo" placeholder="如: 2023006"></div>
+        <div class="form-group"><label>姓名</label><input id="mStudentName" placeholder="请输入姓名"></div>
+        <div class="form-group"><label>班级</label><input id="mClassName" placeholder="如: 计算机2301班"></div>
+        <div class="form-group"><label>性别</label><select id="mGender"><option value="男">男</option><option value="女">女</option></select></div>
+        <div class="form-group"><label>入学年份</label><input id="mEnrollYear" placeholder="如: 2023" value="2023"></div>
+        <div class="form-group"><label>登录用户名</label><input id="mStuUsername" placeholder="将自动创建登录账号"></div>
+        <div class="modal-actions"><button class="btn btn-default" onclick="closeModal()">取消</button><button class="btn btn-primary" onclick="addStudent()">添加</button></div>
+    `);
+}
+
+async function addStudent() {
+    const res = await api('POST', '/admin/student', {
+        studentNo: document.getElementById('mStudentNo').value,
+        studentName: document.getElementById('mStudentName').value,
+        className: document.getElementById('mClassName').value,
+        gender: document.getElementById('mGender').value,
+        enrollmentYear: parseInt(document.getElementById('mEnrollYear').value) || 2023,
+        username: document.getElementById('mStuUsername').value,
+        password: '123456'
+    });
+    showToast(res.code === 200 ? '添加成功' : res.message, res.code === 200 ? 'success' : 'error');
+    closeModal(); loadStudents();
+}
+
+// ===== 科目列表 =====
+async function loadSubjects() {
+    const res = await api('GET', '/admin/subject/list');
+    if (res.code !== 200) { showToast(res.message, 'error'); return; }
+    const rows = res.data.map(s => `<tr>
+        <td>${s.subjectId}</td><td>${s.subjectName}</td><td>${s.subjectCode}</td>
+        <td>${s.credit || '-'}</td><td>${s.semester || '-'}</td>
+        ${currentUser.role === 'admin' ? `<td><button class="btn btn-sm btn-danger" onclick="deleteSubject(${s.subjectId})">删除</button></td>` : ''}
+    </tr>`).join('');
+    setContent('科目管理', `<div class="card"><div class="card-title">科目列表</div>
+        <table><tr><th>ID</th><th>科目名</th><th>编码</th><th>学分</th><th>学期</th>${currentUser.role === 'admin' ? '<th>操作</th>' : ''}</tr>${rows}</table></div>`);
+}
+
+async function deleteSubject(subjectId) {
+    if (!confirm('确认删除该科目？')) return;
+    const res = await api('DELETE', '/admin/subject/' + subjectId);
+    showToast(res.code === 200 ? '删除成功' : res.message, res.code === 200 ? 'success' : 'error');
+    loadSubjects();
+}
+
+function showAddSubject() {
+    openModal('添加科目', `
+        <div class="form-group"><label>科目名称</label><input id="mSubjectName" placeholder="如: 计算机网络"></div>
+        <div class="form-group"><label>科目编码</label><input id="mSubjectCode" placeholder="如: CS004"></div>
+        <div class="form-group"><label>学分</label><input id="mCredit" placeholder="如: 3.0" value="3.0"></div>
+        <div class="form-group"><label>学期</label><input id="mSemester" placeholder="如: 2023-2024-2" value="2023-2024-2"></div>
+        <div class="modal-actions"><button class="btn btn-default" onclick="closeModal()">取消</button><button class="btn btn-primary" onclick="addSubject()">添加</button></div>
+    `);
+}
+
+async function addSubject() {
+    const res = await api('POST', '/admin/subject', {
+        subjectName: document.getElementById('mSubjectName').value,
+        subjectCode: document.getElementById('mSubjectCode').value,
+        credit: parseFloat(document.getElementById('mCredit').value) || 3,
+        semester: document.getElementById('mSemester').value
+    });
+    showToast(res.code === 200 ? '添加成功' : res.message, res.code === 200 ? 'success' : 'error');
+    closeModal(); loadSubjects();
+}
+
+// ===== 成绩总览 =====
+async function loadAllScores() {
+    const res = await api('GET', '/score/all');
+    if (res.code !== 200) { showToast(res.message, 'error'); return; }
+    const rows = res.data.map(s => `<tr>
+        <td>${s.scoreId}</td><td>${s.studentName || '-'}</td><td>${s.subjectName || '-'}</td>
+        <td>${s.score}</td><td>${s.teacherName || '-'}</td><td>${s.remark || '-'}</td>
+        <td>
+            <button class="btn btn-sm btn-danger" onclick="deleteScore(${s.scoreId})">删除</button>
+        </td>
+    </tr>`).join('');
+    setContent('成绩总览', `<div class="card"><div class="card-title">所有成绩记录</div>
+        <table><tr><th>ID</th><th>学生</th><th>科目</th><th>成绩</th><th>录入教师</th><th>备注</th><th>操作</th></tr>${rows}</table></div>`);
+}
+
+async function deleteScore(scoreId) {
+    if (!confirm('确认删除该成绩？')) return;
+    const res = await api('DELETE', '/score/' + scoreId);
+    showToast(res.code === 200 ? '删除成功' : res.message, res.code === 200 ? 'success' : 'error');
+    loadAllScores();
+}
+
+// ===== 我的成绩 =====
+async function loadMyScores() {
+    const res = await api('GET', '/score/my');
+    if (res.code !== 200) { showToast(res.message, 'error'); return; }
+    const rows = res.data.map(s => `<tr>
+        <td>${s.subjectName || '-'}</td><td>${s.score}</td><td>${s.teacherName || '-'}</td><td>${s.remark || '-'}</td>
+    </tr>`).join('');
+    setContent('我的成绩', `<div class="card"><div class="card-title">成绩列表</div>
+        <table><tr><th>科目</th><th>成绩</th><th>录入教师</th><th>备注</th></tr>${rows}</table></div>`);
+}
+
+// ===== 录入成绩页面（内嵌表单） =====
+async function loadScoreEntry() {
+    const subjects = await api('GET', '/admin/subject/list');
+    const students = await api('GET', '/admin/student/list');
+    const subjectOptions = subjects.data?.map(s => `<option value="${s.subjectId}">${s.subjectName}</option>`).join('') || '';
+    const studentOptions = students.data?.map(s => `<option value="${s.studentId}">${s.studentNo} - ${s.studentName} (${s.className || ''})</option>`).join('') || '';
+    setContent('录入成绩', `
+        <div class="card">
+            <div class="card-title">成绩录入表单</div>
+            <div class="score-entry-form">
+                <div class="form-row">
+                    <div class="form-group" style="flex:2">
+                        <label>选择学生</label>
+                        <select id="eStudentId" style="width:100%;padding:10px;border:1px solid #d9d9d9;border-radius:4px;font-size:14px">
+                            <option value=\"\">-- 请选择学生 --</option>${studentOptions}
+                        </select>
+                    </div>
+                    <div class="form-group" style="flex:2">
+                        <label>选择科目</label>
+                        <select id="eSubjectId" style="width:100%;padding:10px;border:1px solid #d9d9d9;border-radius:4px;font-size:14px">
+                            <option value=\"\">-- 请选择科目 --</option>${subjectOptions}
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group" style="flex:1">
+                        <label>成绩 (0-100)</label>
+                        <input type="number" id="eScoreValue" min="0" max="100" step="0.5" placeholder="请输入成绩" style="width:100%;padding:10px;border:1px solid #d9d9d9;border-radius:4px;font-size:14px">
+                    </div>
+                    <div class="form-group" style="flex:2">
+                        <label>备注</label>
+                        <input type="text" id="eRemark" placeholder="可选，如：期中考试" style="width:100%;padding:10px;border:1px solid #d9d9d9;border-radius:4px;font-size:14px">
+                    </div>
+                </div>
+                <div style="margin-top:15px">
+                    <button class="btn btn-success" onclick="submitScore()">提交录入</button>
+                    <button class="btn btn-default" onclick="clearScoreForm()" style="margin-left:10px">清空表单</button>
+                </div>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-title">最近录入的成绩</div>
+            <table id="recentScoresTable">
+                <tr><th>ID</th><th>学生</th><th>科目</th><th>成绩</th><th>录入教师</th><th>备注</th></tr>
+            </table>
+        </div>
+    `);
+    loadRecentScores();
+}
+
+async function submitScore() {
+    const studentId = parseInt(document.getElementById('eStudentId').value);
+    const subjectId = parseInt(document.getElementById('eSubjectId').value);
+    const scoreValue = parseFloat(document.getElementById('eScoreValue').value);
+    const remark = document.getElementById('eRemark').value;
+    if (!studentId) { showToast('请选择学生', 'error'); return; }
+    if (!subjectId) { showToast('请选择科目', 'error'); return; }
+    if (isNaN(scoreValue) || scoreValue < 0 || scoreValue > 100) { showToast('成绩必须在0-100之间', 'error'); return; }
+    const res = await api('POST', '/score/add', { studentId, subjectId, score: scoreValue, remark });
+    if (res.code === 200) {
+        showToast('录入成功！', 'success');
+        document.getElementById('eScoreValue').value = '';
+        document.getElementById('eRemark').value = '';
+        loadRecentScores();
+    } else {
+        showToast(res.message, 'error');
+    }
+}
+
+function clearScoreForm() {
+    document.getElementById('eStudentId').value = '';
+    document.getElementById('eSubjectId').value = '';
+    document.getElementById('eScoreValue').value = '';
+    document.getElementById('eRemark').value = '';
+}
+
+async function loadRecentScores() {
+    const res = await api('GET', '/score/all');
+    if (res.code !== 200) return;
+    const rows = res.data.slice(0, 10).map(s => `<tr>
+        <td>${s.scoreId}</td><td>${s.studentName || '-'}</td><td>${s.subjectName || '-'}</td>
+        <td>${s.score}</td><td>${s.teacherName || '-'}</td><td>${s.remark || '-'}</td>
+    </tr>`).join('');
+    const table = document.getElementById('recentScoresTable');
+    if (table) table.innerHTML = `<tr><th>ID</th><th>学生</th><th>科目</th><th>成绩</th><th>录入教师</th><th>备注</th></tr>${rows}`;
+}
+
+// ===== 弹窗录入成绩（保留兼容） =====
+async function showAddScore() { loadScoreEntry(); }
+
+async function addScore() {
+    const scoreValue = parseFloat(document.getElementById('mScoreValue').value);
+    if (isNaN(scoreValue) || scoreValue < 0 || scoreValue > 100) { showToast('成绩必须在0-100之间', 'error'); return; }
+    const res = await api('POST', '/score/add', {
+        studentId: parseInt(document.getElementById('mScoreStudentId').value),
+        subjectId: parseInt(document.getElementById('mScoreSubjectId').value),
+        score: scoreValue,
+        remark: document.getElementById('mScoreRemark').value
+    });
+    showToast(res.code === 200 ? '录入成功' : res.message, res.code === 200 ? 'success' : 'error');
+    closeModal(); if (currentUser.role === 'teacher' || currentUser.role === 'admin') loadAllScores();
+}
+
+// ===== 成绩统计 =====
+async function loadStatistics() {
+    const subjects = await api('GET', '/admin/subject/list');
+    const subjectOptions = `<option value="">全部科目</option>` + (subjects.data?.map(s => `<option value="${s.subjectId}">${s.subjectName}</option>`).join('') || '');
+    setContent('成绩统计', `
+        <div class="search-bar">
+            <select id="statSubject">${subjectOptions}</select>
+            <button class="btn btn-primary btn-sm" onclick="fetchStatistics()">查询统计</button>
+        </div>
+        <div id="statResult"></div>
+    `);
+    fetchStatistics();
+}
+
+async function fetchStatistics() {
+    const subjectId = document.getElementById('statSubject').value;
+    const url = '/score/statistics' + (subjectId ? '?subjectId=' + subjectId : '');
+    const res = await api('GET', url);
+    if (res.code !== 200) { showToast(res.message, 'error'); return; }
+    const d = res.data;
+    document.getElementById('statResult').innerHTML = `
+        <div class="stat-cards">
+            <div class="stat-card"><div class="stat-value">${d.avgScore ?? '-'}</div><div class="stat-label">平均分</div></div>
+            <div class="stat-card"><div class="stat-value">${d.maxScore ?? '-'}</div><div class="stat-label">最高分</div></div>
+            <div class="stat-card"><div class="stat-value">${d.minScore ?? '-'}</div><div class="stat-label">最低分</div></div>
+            <div class="stat-card"><div class="stat-value">${d.totalCount ?? '-'}</div><div class="stat-label">总人数</div></div>
+        </div>
+        <div class="card"><div class="card-title">分数段分布</div>
+            <table><tr><th>分数段</th><th>人数</th></tr>
+            ${d.distribution ? Object.entries(d.distribution).map(([k,v]) => `<tr><td>${k}</td><td>${v}</td></tr>`).join('') : '<tr><td colspan="2">暂无数据</td></tr>'}
+            </table></div>
+    `;
+}
+
+// ===== 模态框 =====
+function openModal(title, content) {
+    document.getElementById('modalOverlay').style.display = 'block';
+    document.getElementById('modal').style.display = 'block';
+    document.getElementById('modal').innerHTML = `<h3>${title}</h3>${content}`;
+}
+
+function closeModal() {
+    document.getElementById('modalOverlay').style.display = 'none';
+    document.getElementById('modal').style.display = 'none';
+}
+</script>
+</body>
+</html>

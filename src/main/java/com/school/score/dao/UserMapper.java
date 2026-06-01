@@ -4,6 +4,8 @@ import com.school.score.entity.User;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 
+import java.util.List;
+
 /**
  * 用户数据访问接口
  */
@@ -37,6 +39,12 @@ public interface UserMapper {
      * @return 影响行数
      */
     int update(User user);
+
+    /**
+     * 查询所有用户
+     * @return 用户列表
+     */
+    List<User> findAll();
 
     /**
      * 删除用户

@@ -29,6 +29,21 @@ public class AdminController {
     // ========== 用户管理 ==========
 
     /**
+     * 查询所有用户
+     * @param session HTTP会话
+     * @return 用户列表
+     */
+    @GetMapping("/user/list")
+    public Result<List<User>> getAllUsers(HttpSession session) {
+        User currentUser = (User) session.getAttribute("currentUser");
+        if (currentUser == null) {
+            return Result.error(401, "请先登录");
+        }
+        List<User> users = userService.getAllUsers();
+        return Result.success(users);
+    }
+
+    /**
      * 新增用户
      * @param user 用户对象
      * @param session HTTP会话

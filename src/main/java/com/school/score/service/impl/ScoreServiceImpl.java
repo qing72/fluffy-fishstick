@@ -96,6 +96,40 @@ public class ScoreServiceImpl implements ScoreService {
         if (subjectId != null) {
             params.put("subjectId", subjectId);
         }
-        return scoreMapper.getStatistics(params);
+        Map<String, Object> rawStats = scoreMapper.getStatistics(params);
+
+        // 转换蛇形命名为驼峰命名（MyBatis Map类型不自动转换）
+        Map<String, Object> result = new HashMap<>();
+        result.put("avgScore", rawStats.get("avg_score"));
+        result.put("maxScore", rawStats.get("max_score"));
+        result.put("minScore", rawStats.get("min_score"));
+        result.put("totalCount", rawStats.get("total_count"));
+        result.put("stdDev", rawStats.get("std_dev"));
+
+        // 查询分数段分布
+        Map<String, Integer> distribution = new HashMap<>();
+        List<Score> allScores;
+        if (className != null || subjectId != null) {
+            allScores = getScoresByClassAndSubject(className, subjectId);
+        } else {
+            allScores = getAllScores();
+        }
+        int excellent = 0, good = 0, medium = 0, pass = 0, fail = 0;
+        for (Score s : allScores) {
+            double sc = s.getScore();
+            if (sc >= 90) excellent++;
+            else if (sc >= 80) good++;
+            else if (sc >= 70) medium++;
+            else if (sc >= 60) pass++;
+            else fail++;
+        }
+        distribution.put("优秀(90-100)", excellent);
+        distribution.put("良好(80-89)", good);
+        distribution.put("中等(70-79)", medium);
+        distribution.put("及格(60-69)", pass);
+        distribution.put("不及格(<60)", fail);
+        result.put("distribution", distribution);
+
+        return result;
     }
 }

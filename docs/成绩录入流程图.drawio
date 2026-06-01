@@ -1,0 +1,288 @@
+<mxfile host="app.diagrams.net" modified="2026-05-27T00:00:00.000Z" agent="实验4.3-详细设计" version="221.0" type="device">
+  <diagram id="score-input-flowchart" name="成绩录入功能流程图">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- ============= 标题 ============= -->
+        <mxCell 
+          id="title" 
+          value="成绩录入功能 - 业务流程图" 
+          style="text;html=1;fontSize=18;fontStyle=1;align=center;" 
+          vertex="1" 
+          parent="1">
+          <mxGeometry x="350" y="15" width="350" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- 开始节点 -->
+        <mxCell 
+          id="start" 
+          value="开始" 
+          style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;fontStyle=1;" 
+          vertex="1" 
+          parent="1">
+          <mxGeometry x="490" y="60" width="80" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- 步骤1：接收请求 -->
+        <mxCell 
+          id="step1" 
+          value="教师提交成绩录入请求&#xa;(学生ID、科目ID、成绩)" 
+          style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" 
+          vertex="1" 
+          parent="1">
+          <mxGeometry x="430" y="130" width="200" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- 判断1：验证登录状态 -->
+        <mxCell 
+          id="decision1" 
+          value="教师已登录?" 
+          style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" 
+          vertex="1" 
+          parent="1">
+          <mxGeometry x="470" y="210" width="120" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- 异常分支1 -->
+        <mxCell 
+          id="error1" 
+          value="返回错误&#xa;401 未授权" 
+          style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;" 
+          vertex="1" 
+          parent="1">
+          <mxGeometry x="650" y="220" width="120" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- 判断2：验证权限 -->
+        <mxCell 
+          id="decision2" 
+          value="有教师权限?" 
+          style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" 
+          vertex="1" 
+          parent="1">
+          <mxGeometry x="470" y="300" width="120" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- 异常分支2 -->
+        <mxCell 
+          id="error2" 
+          value="返回错误&#xa;403 无权限" 
+          style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;" 
+          vertex="1" 
+          parent="1">
+          <mxGeometry x="650" y="310" width="120" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- 步骤2：验证成绩范围 -->
+        <mxCell 
+          id="step2" 
+          value="验证成绩范围&#xa;(0 ≤ 成绩 ≤ 100)" 
+          style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" 
+          vertex="1" 
+          parent="1">
+          <mxGeometry x="450" y="390" width="160" height="45" as="geometry" />
+        </mxCell>
+
+        <!-- 判断3：成绩合法性 -->
+        <mxCell 
+          id="decision3" 
+          value="成绩合法?" 
+          style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" 
+          vertex="1" 
+          parent="1">
+          <mxGeometry x="480" y="460" width="100" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- 异常分支3 -->
+        <mxCell 
+          id="error3" 
+          value="返回错误&#xa;成绩必须在0-100之间" 
+          style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;" 
+          vertex="1" 
+          parent="1">
+          <mxGeometry x="650" y="467" width="150" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- 步骤3：验证学生和科目存在 -->
+        <mxCell 
+          id="step3" 
+          value="查询数据库验证&#xa;学生ID和科目ID是否存在" 
+          style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" 
+          vertex="1" 
+          parent="1">
+          <mxGeometry x="435" y="540" width="190" height="45" as="geometry" />
+        </mxCell>
+
+        <!-- 判断4：实体存在性 -->
+        <mxCell 
+          id="decision4" 
+          value="学生/科目&#xa;存在?" 
+          style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" 
+          vertex="1" 
+          parent="1">
+          <mxGeometry x="480" y="610" width="100" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- 异常分支4 -->
+        <mxCell 
+          id="error4" 
+          value="返回错误&#xa;学生或科目不存在" 
+          style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;" 
+          vertex="1" 
+          parent="1">
+          <mxGeometry x="650" y="620" width="150" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- 步骤4：设置教师ID并插入数据库 -->
+        <mxCell 
+          id="step4" 
+          value="设置录入教师ID&#xa;调用ScoreMapper.insert()插入数据" 
+          style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" 
+          vertex="1" 
+          parent="1">
+          <mxGeometry x="430" y="700" width="200" height="45" as="geometry" />
+        </mxCell>
+
+        <!-- 判断5：插入结果 -->
+        <mxCell 
+          id="decision5" 
+          value="插入成功?" 
+          style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" 
+          vertex="1" 
+          parent="1">
+          <mxGeometry x="480" y="770" width="100" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- 返回成功 -->
+        <mxCell 
+          id="success" 
+          value="返回成功&#xa;成绩录入成功" 
+          style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;fontStyle=1;" 
+          vertex="1" 
+          parent="1">
+          <mxGeometry x="280" y="777" width="140" height="42" as="geometry" />
+        </mxCell>
+
+        <!-- 返回失败 -->
+        <mxCell 
+          id="error5" 
+          value="返回错误&#xa;成绩录入失败" 
+          style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;" 
+          vertex="1" 
+          parent="1">
+          <mxGeometry x="650" y="780" width="130" height="38" as="geometry" />
+        </mxCell>
+
+        <!-- 结束节点 -->
+        <mxCell 
+          id="end" 
+          value="结束" 
+          style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;fontStyle=1;" 
+          vertex="1" 
+          parent="1">
+          <mxGeometry x="490" y="860" width="80" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- ============= 连接箭头 ============= -->
+        
+        <!-- 开始 -> 步骤1 -->
+        <mxCell id="arrow-01" style="endArrow=block;endFill=1;html=1;strokeWidth=1.5;" edge="1" parent="1" source="start" target="step1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- 步骤1 -> 判断1 -->
+        <mxCell id="arrow-12" style="endArrow=block;endFill=1;html=1;strokeWidth=1.5;" edge="1" parent="1" source="step1" target="decision1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- 判断1 -> 错误1 (否) -->
+        <mxCell id="arrow-1e1" value="否" style="endArrow=block;endFill=1;html=1;strokeWidth=1.5;fontSize=9;" edge="1" parent="1" source="decision1" target="error1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- 判断1 -> 判断2 (是) -->
+        <mxCell id="arrow-12d" value="是" style="endArrow=block;endFill=1;html=1;strokeWidth=1.5;fontSize=9;" edge="1" parent="1" source="decision1" target="decision2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- 判断2 -> 错误2 (否) -->
+        <mxCell id="arrow-2e2" value="否" style="endArrow=block;endFill=1;html=1;strokeWidth=1.5;fontSize=9;" edge="1" parent="1" source="decision2" target="error2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- 判断2 -> 步骤2 (是) -->
+        <mxCell id="arrow-22s" value="是" style="endArrow=block;endFill=1;html=1;strokeWidth=1.5;fontSize=9;" edge="1" parent="1" source="decision2" target="step2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- 步骤2 -> 判断3 -->
+        <mxCell id="arrow-s23" style="endArrow=block;endFill=1;html=1;strokeWidth=1.5;" edge="1" parent="1" source="step2" target="decision3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- 判断3 -> 错误3 (否) -->
+        <mxCell id="arrow-3e3" value="否" style="endArrow=block;endFill=1;html=1;strokeWidth=1.5;fontSize=9;" edge="1" parent="1" source="decision3" target="error3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- 判断3 -> 步骤3 (是) -->
+        <mxCell id="arrow-33s" value="是" style="endArrow=block;endFill=1;html=1;strokeWidth=1.5;fontSize=9;" edge="1" parent="1" source="decision3" target="step3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- 步骤3 -> 判断4 -->
+        <mxCell id="arrow-s34" style="endArrow=block;endFill=1;html=1;strokeWidth=1.5;" edge="1" parent="1" source="step3" target="decision4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- 判断4 -> 错误4 (否) -->
+        <mxCell id="arrow-4e4" value="否" style="endArrow=block;endFill=1;html=1;strokeWidth=1.5;fontSize=9;" edge="1" parent="1" source="decision4" target="error4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- 判断4 -> 步骤4 (是) -->
+        <mxCell id="arrow-44s" value="是" style="endArrow=block;endFill=1;html=1;strokeWidth=1.5;fontSize=9;" edge="1" parent="1" source="decision4" target="step4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- 步骤4 -> 判断5 -->
+        <mxCell id="arrow-s45" style="endArrow=block;endFill=1;html=1;strokeWidth=1.5;" edge="1" parent="1" source="step4" target="decision5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- 判断5 -> 成功 (是) -->
+        <mxCell id="arrow-5ok" value="是" style="endArrow=block;endFill=1;html=1;strokeWidth=1.5;fontSize=9;" edge="1" parent="1" source="decision5" target="success">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- 判断5 -> 失败 (否) -->
+        <mxCell id="arrow-5err" value="否" style="endArrow=block;endFill=1;html=1;strokeWidth=1.5;fontSize=9;" edge="1" parent="1" source="decision5" target="error5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- 成功 -> 结束 -->
+        <mxCell id="arrow-ok-end" style="endArrow=block;endFill=1;html=1;strokeWidth=1.5;" edge="1" parent="1" source="success" target="end">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- 失败 -> 结束 -->
+        <mxCell id="arrow-err-end" style="endArrow=block;endFill=1;html=1;strokeWidth=1.5;" edge="1" parent="1" source="error5" target="end">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 图例 -->
+        <mxCell 
+          id="legend" 
+          value="【图例】● 绿色椭圆=开始/结束  ● 蓝色圆角框=处理步骤  ● 黄色菱形=判断条件  ● 红色圆角框=异常处理  → 箭头=执行流向" 
+          style="text;html=1;align=left;verticalAlign=top;fillColor=#ffffff;strokeColor=#999999;fontSize=10;" 
+          vertex="1" 
+          parent="1">
+          <mxGeometry x="20" y="920" width="800" height="25" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
